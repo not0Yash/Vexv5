@@ -1,19 +1,26 @@
 #include "main.h"
-
+#include "lift.h"
+#include "claw.h"
+#include "toggle.h"
 /////
 // For installation, upgrading, documentations, and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
 /////
-
+//Mapping the controller: 
+//
+pros::MotorGroup left_motor({20,19});
+pros::MotorGroup right_motor({15,16});
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {1, 2, 3},     // Left Chassis Ports (negative port will reverse it!)
-    {-4, -5, -6},  // Right Chassis Ports (negative port will reverse it!)
+    {20,19}, 
+    {15,16},
+       // Left Chassis Ports (negative port will reverse it!)
+     // Right Chassis Ports (negative port will reverse it!)
 
-    7,      // IMU Port
-    4.125,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
-    343);   // Wheel RPM = cartridge * (motor gear / wheel gear)
+    14,      // IMU Port
+    2.75,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
+    450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // Uncomment the trackers you're using here!
 // - `8` and `9` are smart ports (making these negative will reverse the sensor)
@@ -32,7 +39,8 @@ ez::Drive chassis(
 void initialize() {
   // Print our branding over your terminal :D
   ez::ez_template_print();
-
+  pros::MotorGroup left_motor({20,19});
+  pros::MotorGroup right_motor({15,16});
   pros::delay(500);  // Stop the user from doing anything while legacy ports configure
 
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
@@ -248,31 +256,29 @@ void opcontrol() {
     ez_template_extras();
     //chassis.pid_drive_set(11500, 12000);
     //chassis.opcontrol_tank();  // Tank control
-    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+
+    //chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     //chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
-    // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
-    // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-
-    // . . .
-    // Put more user control code here!
-    // . . .
-    int forward = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-    int turn = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
-
-    int left_output = forward + turn;
-    int right_output = forward - turn;
-
-    left_output = std::max(-127, std::min(127, left_output));
-    right_output = std::max(-127, std::min(127, right_output));
-
-    left_output = static_cast<int>(left_output * 0.80);  // Left side at 80%
-
-    for (auto& motor : chassis.left_motors) {
-      motor.move(left_output);
-    }
-    for (auto& motor : chassis.right_motors) {
-      motor.move(right_output);
-    }
+    //chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
+    //chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
+    // int forward =-(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X));
+    // int turn = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_Y);
+    // if(abs(forward)<10){
+    //   forward =0;
+    // }else if(abs(turn)){
+    //   turn =0;
+    // }
+    // int rightPower = forward + turn;
+    // int leftPower = forward-turn;
+    // rightPower = rightPower *0.9;
+    // //chassis.pid_drive_set(rightPower, leftPower);
+    // right_motor.move(rightPower);
+    // left_motor.move(leftPower);
+    left_motor.move(-master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X) - master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+    right_motor.move(-master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X) + master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+    lift_opcontrole();
+    clawOpcontrole();
+    toggle_opcontrole();
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
