@@ -6,7 +6,7 @@ pros::Distance  dist_sensor(7);
 
 const int maxHeight = 0;
 void initializeLift(){
-    liftMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+    liftMotor.set_brake_mode_all(MOTOR_BRAKE_HOLD);
 }
 void lift_opcontrole(){
     bool liftUpButton = master.get_digital(pros::E_CONTROLLER_DIGITAL_L1);

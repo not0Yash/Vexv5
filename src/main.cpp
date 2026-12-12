@@ -13,7 +13,7 @@ pros::MotorGroup right_motor({15,16});
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {20,19}, 
+    {-20,-19}, 
     {15,16},
        // Left Chassis Ports (negative port will reverse it!)
      // Right Chassis Ports (negative port will reverse it!)
@@ -42,7 +42,7 @@ void initialize() {
   pros::MotorGroup left_motor({20,19});
   pros::MotorGroup right_motor({15,16});
   pros::delay(500);  // Stop the user from doing anything while legacy ports configure
-
+  initializeLift();
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
   //  - change `back` to `front` if the tracking wheel is in front of the midline
   //  - ignore this if you aren't using a horizontal tracker
@@ -250,6 +250,7 @@ void ez_template_extras() {
  */
 void opcontrol() {
   // This is preference to what you like to drive on
+  initialize();
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);
 
   while (true) {

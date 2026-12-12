@@ -55,17 +55,24 @@ void default_constants() {
 // Drive Example
 ///
 void autonT1(){
-  clawLock();
-  rotate_toggle(2);
-  liftUp(500);
-  chassis.pid_drive_set(6_in, 120);
+  // clawLock();
+  // chassis.pid_turn_relative_set(-30_deg, 90);
+  // chassis.pid_wait();
+  chassis.pid_drive_set(-2_in, 100);
   chassis.pid_wait();
-  chassis.pid_turn_set(90_deg, 90);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10_in, 120);
-  liftDown(300);
-  clawOpen();
-  chassis.pid_drive_set(-3_in, 110);
+  rotate_toggle(5);
+  pros::delay(1000);
+  //liftUp(500 );
+  // chassis.pid_drive_set(6_in, 120);
+  // chassis.pid_wait();
+  // chassis.pid_turn_set(90_deg, 90);
+  // chassis.pid_wait();
+  // chassis.pid_drive_set(10_in, 120);
+  // liftDown(300);
+  // clawOpen();
+  // chassis.pid_drive_set(-3_in, 110);
+  //chassis.pid_turn_relative_set(-70_deg, 90);
+
 }
 void drive_example() {
   // The first parameter is target inches

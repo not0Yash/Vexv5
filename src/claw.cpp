@@ -2,7 +2,7 @@
 #include "claw.h"
 pros::Motor clawMotor(11);
 bool holding = false;
-pros::Distance  dist_sensor1(19);
+// pros::Distance  dist_sensor1(19);
 bool toRotate = true; 
 void clawOpcontrole(){
     //First try:
