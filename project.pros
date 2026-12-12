@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Main test",
+    "project_name": "Hopfully works",
     "target": "v5",
     "templates": {
       "EZ-Template": {
@@ -425,7 +425,7 @@
     },
     "upload_options": {
       "description": "hopefully main run",
-      "slot": 2
+      "slot": 1
     },
     "use_early_access": false
   }

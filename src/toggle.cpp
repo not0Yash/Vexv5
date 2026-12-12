@@ -5,7 +5,9 @@ pros::Motor toggleMotor(5);
 void toggle_opcontrole(){
     bool toggle = master.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
     if(toggle){
-        toggleMotor.move_velocity(100);
+        toggleMotor.move_velocity(150);
+    }else{
+        toggleMotor.move_velocity(0);
     }
 }
 void rotate_toggle(double times){

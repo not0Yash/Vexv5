@@ -36,16 +36,27 @@ void clawOpcontrole(){
     // }
     bool input = master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2);
     if(input && toRotate){
-        clawMotor.move_velocity(-150);
-        if(clawMotor.get_actual_velocity()<100){
-            clawMotor.move_velocity(0);
-        }
+        clawMotor.move_velocity(-200);
+        // if(clawMotor.get_actual_velocity()<70){
+        //     clawMotor.move_velocity(-10);
+        // }
         toRotate = false;
     }else if(input && !toRotate){
         clawMotor.move_velocity(100);
-        pros::delay(1);
+        pros::delay(1000);
         clawMotor.move_velocity(0);
         toRotate = true; 
     }
+}
+void clawLock(){
+    clawMotor.move_velocity(-100);
+    
+}
+void clawOpen(){
+    clawMotor.move_velocity(100);
+    pros::delay(800);
+    clawMotor.move_velocity(-100);
+    pros::delay(500);
+    clawMotor.move_velocity(0);
 }
  

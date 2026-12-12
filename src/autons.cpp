@@ -4,7 +4,10 @@
 // For installation, upgrading, documentations, and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
 /////
-
+#include "main.h"
+#include "lift.h"
+#include "claw.h"
+#include "toggle.h"
 // These are out of 127
 const int DRIVE_SPEED = 110;
 const int TURN_SPEED = 90;
@@ -51,6 +54,19 @@ void default_constants() {
 ///
 // Drive Example
 ///
+void autonT1(){
+  clawLock();
+  rotate_toggle(2);
+  liftUp(500);
+  chassis.pid_drive_set(6_in, 120);
+  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, 90);
+  chassis.pid_wait();
+  chassis.pid_drive_set(10_in, 120);
+  liftDown(300);
+  clawOpen();
+  chassis.pid_drive_set(-3_in, 110);
+}
 void drive_example() {
   // The first parameter is target inches
   // The second parameter is max speed the robot will drive at
